@@ -1,0 +1,27 @@
+# Dependencies
+**/node_modules/
+
+# Env files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# OS
+.DS_Store
+
+# Hardhat / Solidity
+contracts/artifacts/
+contracts/cache/
+contracts/deployments/
+contracts/build-info/
+
+# Frontend build
+frontend/.next/
+frontend/out/
+
+# Logs & misc
+*.log
+coverage/
+dist/
+build/
