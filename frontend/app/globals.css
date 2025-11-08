@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #0d1425;
+    --accent-cyan: #06b6d4;
+    --accent-blue: #0ea5e9;
+    --accent-teal: #14b8a6;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --border-color: rgba(6, 182, 212, 0.2);
+  }
+  
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    position: relative;
+  }
+  
+  /* Grid pattern background */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(6, 182, 212, 0.1), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  main {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@layer components {
+  /* 扁平线框卡片 - 完全不同的风格 */
+  .card {
+    @apply border border-cyan-500/30 bg-slate-900/40 backdrop-blur-sm transition-all duration-200 hover:border-cyan-400/50 hover:bg-slate-900/60;
+  }
+  
+  .card-highlight {
+    @apply card border-cyan-400/60 bg-slate-900/70 shadow-lg shadow-cyan-500/10;
+  }
+  
+  /* 扁平按钮 - 去掉圆角和渐变 */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 active:bg-cyan-600 transition-colors duration-150 text-slate-900 font-semibold uppercase text-sm tracking-wider;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 border border-cyan-500/50 hover:border-cyan-400 hover:bg-cyan-500/10 active:bg-cyan-500/20 transition-all duration-150 text-cyan-300 font-medium uppercase text-sm tracking-wider;
+  }
+  
+  /* 极简输入框 */
+  .input {
+    @apply w-full px-4 py-3 bg-slate-900/60 border-b-2 border-slate-700 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 transition-colors;
+  }
+  
+  /* 科技感标题 */
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-cyan-400 uppercase tracking-wider border-l-4 border-cyan-500 pl-4;
+  }
+  
+  /* 扁平统计卡片 */
+  .stat-card {
+    @apply card p-6 flex flex-col gap-2 hover:border-cyan-400 transition-all duration-200;
+  }
+  
+  .stat-label {
+    @apply text-xs font-semibold text-slate-400 uppercase tracking-widest;
+  }
+  
+  .stat-value {
+    @apply text-4xl font-bold text-cyan-400 tabular-nums;
+  }
+  
+  /* 简洁时间轴 */
+  .timeline-item {
+    @apply relative pl-8 pb-8 border-l-2 border-slate-700 last:border-0 hover:border-cyan-500/50 transition-colors;
+  }
+  
+  .timeline-dot {
+    @apply absolute left-[-5px] top-0 w-2 h-2 bg-cyan-500 transition-all;
+  }
+  
+  .timeline-dot-pulse {
+    @apply timeline-dot animate-ping;
+  }
+  
+  /* 扁平徽章 */
+  .badge {
+    @apply inline-flex items-center px-2 py-1 text-xs font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 uppercase;
+  }
+  
+  /* 代码显示 */
+  .code-display {
+    @apply font-mono text-xs bg-slate-950/80 px-3 py-2 border border-slate-700 overflow-auto text-cyan-300;
+  }
+}
+
+@keyframes scan {
+  0%, 100% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 0.3; }
+}
+
+.scan-line {
+  background: linear-gradient(180deg, transparent, rgba(6, 182, 212, 0.4), transparent);
+  animation: scan 3s ease-in-out infinite;
+}

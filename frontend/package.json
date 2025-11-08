@@ -1,0 +1,35 @@
+{
+  "name": "foodtrack-fhe-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "echo 'skip'",
+    "genabi": "node ./scripts/genabi.mjs"
+  },
+  "dependencies": {
+    "@fhevm/mock-utils": "^0.1.0",
+    "@rainbow-me/rainbowkit": "^2.2.0",
+    "@tanstack/react-query": "^5.90.6",
+    "@zama-fhe/relayer-sdk": "^0.2.0",
+    "autoprefixer": "^10.4.19",
+    "ethers": "^6.11.1",
+    "framer-motion": "^11.0.23",
+    "next": "14.2.4",
+    "postcss": "^8.4.38",
+    "qrcode": "^1.5.3",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "tailwindcss": "^3.4.3",
+    "viem": "^2.16.0",
+    "wagmi": "^2.10.5",
+    "zustand": "^4.5.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "@types/react": "^18.3.3",
+    "typescript": "^5.4.5"
+  }
+}
