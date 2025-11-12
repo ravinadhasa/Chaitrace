@@ -25,3 +25,7 @@ frontend/out/
 coverage/
 dist/
 build/
+
+# Extra ignores for safety
+**/precompiled-fhevm-*-addresses.json
+frontend/.npm-cache/
