@@ -29,3 +29,5 @@ build/
 # Extra ignores for safety
 **/precompiled-fhevm-*-addresses.json
 frontend/.npm-cache/
+
+contracts/.npm-cache/
