@@ -24,12 +24,28 @@ export async function createFhevmInstance(provider: any): Promise<FhevmInstance>
   const sdk = w.relayerSDK;
   if (!sdk) throw new Error("Relayer SDK not loaded");
 
-  if (!sdk.__initialized__) {
-    await sdk.initSDK();
+  // 优先使用新的 testnet 域名（.ai），失败时回退到旧域名（.cloud）
+  const relayerUrlCandidates: string[] = [
+    "https://relayer.testnet.zama.ai",
+    "https://relayer.testnet.zama.cloud",
+  ];
+
+  let lastError: any = undefined;
+  for (const relayerUrl of relayerUrlCandidates) {
+    try {
+      if (!sdk.__initialized__) {
+        // 尝试用指定 relayer 覆盖默认配置
+        await sdk.initSDK({ relayerUrl });
+      }
+      const config = { ...sdk.SepoliaConfig, network: provider, relayerUrl };
+      const instance = await sdk.createInstance(config);
+      return instance;
+    } catch (e) {
+      lastError = e;
+      // 继续尝试下一个候选 URL
+    }
   }
-  const config = { ...sdk.SepoliaConfig, network: provider };
-  const instance = await sdk.createInstance(config);
-  return instance;
+  throw lastError ?? new Error("Failed to initialize FHEVM relayer");
 }
 
 
